@@ -22,7 +22,7 @@ The kettle's electronics are powered by the base. Off the base it has no power. 
 No, the firmware has no such setting. You can use the events to send a quiet phone notification instead.
 
 **Which kettles are supported?**
-Mi Smart Kettle Pro `yunmi.kettle.v9`, `v10`, `v11` and `v12` (tested on `v12`). **Not** the 2022 Mi Smart Kettle Pro (`v13` to `v16`), which looks the same but uses a different protocol. See [Supported models](Home#supported-models) for how to tell them apart.
+Stable release: Mi Smart Kettle Pro `yunmi.kettle.v9`, `v10`, `v11` and `v12` (tested on `v12`). The [0.9.0-beta.1 pre-release](https://github.com/mirkokg/mi_kettle_pro/releases/tag/v0.9.0-beta.1) adds the 2022 Mi Smart Kettle Pro (`v13` to `v16`) and the Mi Smart Kettle / Viomi Smart Kettle (`v1`, `v2`, `v3`, `v5`, `v7`), not yet tested on real kettles. See [Supported models](Home#supported-models) for how to tell them apart.
 
 **Does it work with an ESPHome Bluetooth proxy?**
 Yes, with `active: true`. See [Bluetooth setup](Bluetooth-setup).

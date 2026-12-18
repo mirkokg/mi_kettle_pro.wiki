@@ -4,6 +4,8 @@ The integration includes a card styled after the kettle's screen in the Xiaomi H
 
 ![Card overview](images/card-overview.png)
 
+> **0.9.0 beta:** the card finds the kettle's entities itself, so `prefix` is no longer needed (it still works). With several kettles, pick one with `entity: sensor.<name>_status` (any entity of the kettle). It also shows the screen of your kettle model; see [Layouts per model](#layouts-per-model).
+
 ## Add the card
 1. Open a dashboard and click the **pencil icon** (Edit dashboard).
 2. Click **+** (Add card) in a section, open the **By card** tab and search for `kettle`. Choose **Mi Kettle Pro Card**. If it isn't listed, choose **Manual**.
@@ -58,6 +60,25 @@ name: Kitchen kettle
 ```
 
 ![Card with a custom name](images/card-custom-name.png)
+
+## Layouts per model
+From 0.9.0-beta.1 the card shows the screen the Xiaomi Home app uses for the kettle model. The layout is picked from the model; set `layout: pro`, `classic` or `viomi` to force one.
+
+| Option (beta) | Description |
+|---|---|
+| `entity` | Any entity of the kettle to show; the first kettle by default. |
+| `device_id` | The kettle's device ID, instead of `entity`. |
+| `layout` | `pro`, `classic` or `viomi`; from the model by default. |
+
+**Mi Smart Kettle Pro** (v9–v16): the layout above. v13–v16 show it without the waves, as in their app.
+
+**Mi Smart Kettle** (v1–v5): coloured header with the temperature (the colour follows the water temperature), keep-warm time, water temperature with preset buttons, keep-warm mode with "Do not boil again", and "Extended warm up". Light and dark theme:
+
+![Mi Smart Kettle layout](images/card-classic.png)
+
+**Viomi Smart Kettle** (v6/v7): white screen with the coloured temperature; Mode, Keep warm time and Water temperature open a picker; shortcut settings below:
+
+![Viomi Smart Kettle layout](images/card-viomi.png)
 
 ## Using the card
 - **Tap a circle** to make that preset active. The circles show each preset's temperature.

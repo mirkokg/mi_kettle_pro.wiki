@@ -31,7 +31,7 @@ Whichever you choose: the kettle accepts only one Bluetooth connection, so the X
 ## Starting the setup
 
 ### The kettle is discovered
-Put the kettle on its base. Home Assistant hears its Bluetooth advert (the kettle calls itself `MiKetv9` to `MiKetv12`, depending on the model) and shows it under **Settings > Devices & services**, section **Discovered**. Click **Add**.
+Put the kettle on its base. Home Assistant hears its Bluetooth advert (the kettle calls itself `MiKetv9` to `MiKetv12`, depending on the model; with the 0.9.0 beta all supported models are recognised from their product ID) and shows it under **Settings > Devices & services**, section **Discovered**. Click **Add**.
 
 ![Discovered kettle](images/setup-discovered.png)
 
@@ -65,7 +65,7 @@ Home Assistant signs in to the Xiaomi account, reads the list of your devices, a
 
    Xiaomi decides when to ask, usually the first time it sees a new device or location. Sometimes it asks for a captcha and then a code.
 
-3. Choose the kettle. Only supported models are listed (`yunmi.kettle.v9` to `v12`, see [Supported models](Home#supported-models)). All server regions are searched, so you don't need to know your region. Each kettle shows its model and MAC address, and:
+3. Choose the kettle. Only supported models are listed (`yunmi.kettle.v9` to `v12`; with the 0.9.0 beta also `v1`–`v3`, `v5`, `v7` and `v13`–`v16`; see [Supported models](Home#supported-models)). All server regions are searched, so you don't need to know your region. Each kettle shows its model and MAC address, and:
    - **in range**: Home Assistant hears it right now;
    - **already added**: it's set up in Home Assistant already.
 
@@ -135,6 +135,8 @@ Home Assistant pairs ("binds") the kettle itself over Bluetooth, the way the Xia
 If binding fails, the reason and the step are shown, and **Submit** tries again. Check that the kettle is on its base, close to the adapter or proxy, and that the Xiaomi Home app isn't connected.
 
 How it works: see [BLE protocol](BLE-protocol#binding-without-the-xiaomi-cloud).
+
+> **Mi Smart Kettle and Viomi kettles (v1–v7, 0.9.0 beta):** these kettles have no separate binding step; they keep the first token they're given. Binding therefore only works on a kettle that was never added to Xiaomi Home or was reset. Note the token before removing such a kettle from Home Assistant (it's in `config/.storage/core.config_entries`, entry `mi_kettle_pro`, field `device_token`): to set it up again, use **Enter token and MAC manually** with that token. Binding again fails with "the kettle did not accept the token".
 
 ## Enter token and MAC manually
 For a token you already have, for example from [Xiaomi-cloud-tokens-extractor](Getting-the-token-and-MAC).

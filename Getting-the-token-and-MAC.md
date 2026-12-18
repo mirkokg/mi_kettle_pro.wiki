@@ -11,7 +11,7 @@ The kettle only accepts a Bluetooth login from a client that knows its **token**
 4. Find the kettle in the list. Its model is `yunmi.kettle.v…`. Write down:
    - **TOKEN**: 24 hexadecimal characters, for example `0123456789abcdef01234567`.
    - **MAC**: six pairs separated by colons, for example `A4:C1:38:12:34:56`.
-   - **MODEL**: check that it is `yunmi.kettle.v9`, `v10`, `v11` or `v12`. See [Supported models](Home#supported-models).
+   - **MODEL**: check that it is `yunmi.kettle.v9`, `v10`, `v11` or `v12` (with the 0.9.0 beta also `v1`–`v3`, `v5`, `v7` or `v13`–`v16`). See [Supported models](Home#supported-models).
 
 The values above are examples. Keep your real token private: anyone with it and Bluetooth range can control your kettle.
 

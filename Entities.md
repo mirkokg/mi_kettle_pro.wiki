@@ -59,6 +59,21 @@ Changing a preset rewrites only that preset; the other four are kept. See [Kettl
 | `switch.mi_kettle_pro_remember_keep_warm_temperature_after_lifting_kettle` | Remember keep warm temperature after lifting kettle | Resume keeping warm after the kettle is lifted and put back. |
 | `switch.mi_kettle_pro_re_boil_before_keep_warm` | | No confirmed effect on the kettle. Its state may not follow changes. |
 
+## Mi Smart Kettle and Viomi kettles (v1–v7, 0.9.0 beta)
+These kettles have one keep-warm setting instead of five presets, so they get other controls. They have no presets, active preset or reboil switch.
+
+| Entity | Xiaomi Home name | Range / values |
+|---|---|---|
+| `number.<name>_keep_warm_temperature` | Water temperature | 40–90 °C |
+| `number.<name>_keep_warm_time` | Keep warm time | 1–12 h, 0.5 h steps |
+| `select.<name>_keep_warm_mode` | Keep-warm mode | `boil_then_cool` (boil, then cool down to the temperature), `heat_up` (warm up without boiling) |
+| `switch.<name>_do_not_boil_again` | Do not boil again | on/off |
+| `switch.<name>_remember_keep_warm_temperature_after_lifting_kettle` | Extended warm up | on/off |
+
+Status, current temperature, keep-warm elapsed, fault and the events work as for the Pro.
+
+The 2022 Mi Smart Kettle Pro (v13–v16) has the same entities as v9–v12, without the reboil switch.
+
 ## Events
 | Entity | Event types |
 |---|---|
