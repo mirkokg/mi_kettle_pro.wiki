@@ -59,7 +59,7 @@ Changing a preset rewrites only that preset; the other four are kept. See [Kettl
 | `switch.mi_kettle_pro_remember_keep_warm_temperature_after_lifting_kettle` | Remember keep warm temperature after lifting kettle | Resume keeping warm after the kettle is lifted and put back. |
 | `switch.mi_kettle_pro_re_boil_before_keep_warm` | | No confirmed effect on the kettle. Its state may not follow changes. |
 
-## Mi Smart Kettle and Viomi kettles (v1–v7, 0.9.0 beta)
+## Mi Smart Kettle and Viomi kettles (v1–v7, 0.9.0)
 These kettles have one keep-warm setting instead of five presets, so they get other controls. They have no presets, active preset or reboil switch.
 
 | Entity | Xiaomi Home name | Range / values |

@@ -4,7 +4,7 @@ The integration includes a card styled after the kettle's screen in the Xiaomi H
 
 ![Card overview](images/card-overview.png)
 
-> **0.9.0 beta:** the card finds the kettle's entities itself, so `prefix` is no longer needed (it still works). With several kettles, pick one with `entity: sensor.<name>_status` (any entity of the kettle). It also shows the screen of your kettle model; see [Layouts per model](#layouts-per-model).
+> **Since 0.9.0:** the card finds the kettle's entities itself, so `prefix` is no longer needed (it still works). With several kettles, pick one with `entity: sensor.<name>_status` (any entity of the kettle). It also shows the screen of your kettle model; see [Layouts per model](#layouts-per-model).
 
 ## Add the card
 1. Open a dashboard and click the **pencil icon** (Edit dashboard).
@@ -62,9 +62,9 @@ name: Kitchen kettle
 ![Card with a custom name](images/card-custom-name.png)
 
 ## Layouts per model
-From 0.9.0-beta.1 the card shows the screen the Xiaomi Home app uses for the kettle model. The layout is picked from the model; set `layout: pro`, `classic` or `viomi` to force one.
+From 0.9.0 the card shows the screen the Xiaomi Home app uses for the kettle model. The layout is picked from the model; set `layout: pro`, `classic` or `viomi` to force one.
 
-| Option (beta) | Description |
+| Option (0.9.0) | Description |
 |---|---|
 | `entity` | Any entity of the kettle to show; the first kettle by default. |
 | `device_id` | The kettle's device ID, instead of `entity`. |
