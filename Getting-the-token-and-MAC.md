@@ -1,5 +1,7 @@
 # Getting the token and MAC
 
+> **New in 0.8.0 (in testing, [PR #6](https://github.com/mirkokg/mi_kettle_pro/pull/6)):** you usually don't need this page any more. Setup can sign in to your Xiaomi account and fill in token and MAC, or bind the kettle over Bluetooth without an account. See [Setup options](Setup). The extractor below still works for **Enter token and MAC manually**.
+
 The kettle only accepts a Bluetooth login from a client that knows its **token**. The token is created when the kettle is paired in the Xiaomi Home app, and is stored in the Xiaomi cloud.
 
 ## Get them with Xiaomi Cloud Tokens Extractor

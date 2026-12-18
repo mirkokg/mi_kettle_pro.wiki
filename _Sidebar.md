@@ -2,6 +2,7 @@
 
 **Getting started**
 - [Installation](Installation)
+- [Setup options](Setup) (0.8.0)
 - [Getting the token and MAC](Getting-the-token-and-MAC)
 - [Configuration](Configuration)
 - [Bluetooth setup](Bluetooth-setup)

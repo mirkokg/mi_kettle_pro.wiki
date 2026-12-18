@@ -30,7 +30,7 @@ Every login message is logged as `auth TX` (sent) or `auth RX` (received). Remov
 ### Entities stay unavailable after setup
 | Check | How |
 |---|---|
-| MAC address format | It must be **uppercase with colons**, like `A4:C1:38:12:34:56`. Lowercase or no colons is accepted by the form but never matches. Delete the entry and add it again. With debug logging, a wrong MAC shows `Device … not advertising, waiting for it to appear...` repeatedly. |
+| MAC address format | (Up to 0.7.0.) It must be **uppercase with colons**, like `A4:C1:38:12:34:56`. Lowercase or no colons is accepted by the form but never matches. Delete the entry and add it again. With debug logging, a wrong MAC shows `Device … not advertising, waiting for it to appear...` repeatedly. |
 | Device page | **Settings > Devices & services > Mi Smart Kettle Pro**, open the device. The Bluetooth MAC under *Device info* must be your kettle's. |
 | The kettle is seen | **Settings > Devices & services > Bluetooth**, open your adapter and look for the kettle's MAC in the advertisement list. If it isn't there, see [Bluetooth setup](Bluetooth-setup). |
 | Token | See *Wrong token* below. |
@@ -72,6 +72,16 @@ The card couldn't be registered automatically. Add it as a dashboard resource yo
 
 ### The card shows Not connected
 Either the kettle really isn't connected (check **Connected**), or the card's `prefix` is wrong. See [Dashboard card](Dashboard-card#finding-your-prefix).
+
+## Setup problems (0.8.0)
+| Problem | What to do |
+|---|---|
+| *Wrong account or password* | Use the account the kettle is paired with in Xiaomi Home. Accounts created with Google, Apple or Facebook have no password: use the QR code. |
+| *Unsupported verification method* | Xiaomi asked for a check other than an email or SMS code. Use **Sign in with a QR code**. |
+| *No Mi Smart Kettle on this account* | The kettle is paired with another account, or not at all. Use **Set up without Xiaomi account**. |
+| *Home Assistant doesn't hear any Mi Smart Kettle* | Put the kettle on its base, close to the adapter or proxy. Check it appears under **Settings > Devices & services > Bluetooth > Advertisement monitor**. |
+| Binding fails | The message names the step. Close the Xiaomi Home app (it holds the connection), move the kettle closer, click **Submit** to retry. Post the debug log (lines with `register TX` / `register RX`) in an issue. |
+| The kettle isn't discovered | Discovery only works with an adapter or proxy in range. Start the setup yourself. |
 
 ## Report a problem
 Open an [issue](https://github.com/mirkokg/mi_kettle_pro/issues) with:

@@ -3,6 +3,8 @@
 Everything is set up in the Home Assistant UI. There is no YAML configuration.
 
 ## Setup form
+> **New in 0.8.0 (in testing, [PR #6](https://github.com/mirkokg/mi_kettle_pro/pull/6)):** setup starts with a menu (Xiaomi account, QR code, without Xiaomi account, manual), see [Setup options](Setup). The manual form then has only MAC, token and device name, accepts the MAC in any format and keeps your input after an error. The table below is for 0.7.0.
+
 Shown when you add the integration.
 
 ![Setup form](images/setup-2-form-empty.png)

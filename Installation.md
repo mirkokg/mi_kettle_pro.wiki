@@ -30,6 +30,8 @@ The path must be the folder that contains `configuration.yaml`. The script repla
 3. Restart Home Assistant.
 
 ## Add the kettle
+> **New in 0.8.0 (in testing, [PR #6](https://github.com/mirkokg/mi_kettle_pro/pull/6)):** setup can get the token from your Xiaomi account, create one over Bluetooth, and discovers the kettle by itself. See [Setup options](Setup). The steps below are for 0.7.0.
+
 1. Go to **Settings > Devices & services > Add integration** and search for **Mi Smart Kettle Pro**.
 
    ![Search for the integration](images/setup-1-add-integration.png)

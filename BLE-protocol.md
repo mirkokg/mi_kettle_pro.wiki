@@ -92,6 +92,24 @@ Key derivation:
 
 The settings and status characteristics are not encrypted; the login only unlocks them.
 
+## Binding without the Xiaomi cloud
+Version 0.8.0 ([PR #6](https://github.com/mirkokg/mi_kettle_pro/pull/6), in testing) can bind ("register") the kettle like the Xiaomi Home app does, without the cloud. It's Xiaomi's *Standard Auth* registration in its older form: the v12 firmware contains the P-256 curve, the HKDF label `mible-setup-info`, and stores a 20-byte device ID in a 24-byte encrypted block. The sequence was cross-checked with Tasmota's MI32 bind key tool.
+
+Messages use the same two characteristics as the login: commands on `0010`, data on `0019` in parcels (announce, `RDY 00000101`, frames with a 2-byte index and 18 bytes of data, `OK 00000100`).
+
+| Step | App | Kettle |
+|---|---|---|
+| 1 | `a2000000` on `0010` | sends its device info parcel (type 0); bytes 4.. are its device ID, if it has one |
+| 2 | `15000000` on `0010`, then its public key parcel (type 3): 64 bytes, X and Y of a new P-256 key | |
+| 3 | | its public key parcel (type 3) |
+| 4 | ECDH shared secret → HKDF-SHA256 (no salt, info `mible-setup-info`, 64 bytes): **token** = bytes 0–11, bind key = 12–27, A = 28–43 | same |
+| 5 | device ID encrypted with AES-CCM (key A, nonce `10 11 … 1b`, AAD `devID`, 4-byte tag), sent as parcel type 0 | stores it |
+| 6 | `13000000` on `0010` | `11000000` bound, `12000000` failed |
+
+A kettle that has no device ID gets a new one (`blt.3.` and 13 random characters). After binding the integration logs in with the new token (see [Login](#login)) before it saves the entry.
+
+The new token replaces the one the Xiaomi cloud knows, so the Xiaomi Home app can't log in to the kettle any more until it's added there again.
+
 ## Connection handling
 - Notifications are enabled on `0019`, `0010`, `AA02` and `AA03` before login.
 - After a lost connection the old Bluetooth client is always closed with `disconnect()`. Since bleak 3, skipping that leaves the old subscription alive, and every notification then arrives twice.
