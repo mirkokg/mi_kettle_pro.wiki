@@ -2,7 +2,7 @@
 
 A Home Assistant integration that connects directly to the **Xiaomi Mi Smart Kettle Pro** over Bluetooth Low Energy. It works locally: no Xiaomi cloud is needed after setup.
 
-> **Since 0.9.0**, older and newer Xiaomi Bluetooth kettles (`yunmi.kettle.v1`–`v3`, `v5`, `v7`, `v13`–`v16`) are supported as **beta**: they aren't tested on real kettles yet. Please [report](https://github.com/mirkokg/mi_kettle_pro/issues) what works.
+> **Since 0.9.0**, older and newer Xiaomi Bluetooth kettles (`yunmi.kettle.v1`–`v3`, `v5`–`v7`, `v13`–`v16`) are supported as **beta**: they aren't tested on real kettles yet. Please [report](https://github.com/mirkokg/mi_kettle_pro/issues) what works.
 
 ![Dashboard card](https://raw.githubusercontent.com/mirkokg/mi_kettle_pro/main/pictures/card.png)
 
@@ -40,21 +40,21 @@ A Home Assistant integration that connects directly to the **Xiaomi Mi Smart Ket
 - The kettle's **token** and **MAC address**. Setup gets them for you; see [Setup options](Setup).
 
 ## Supported models
-Developed and tested on `yunmi.kettle.v12` (label MJHWSH02YM).
+Developed and tested on [`yunmi.kettle.v12`](https://home.miot-spec.com/s/yunmi.kettle.v12) (label MJHWSH02YM).
 
 Xiaomi sold three generations of Bluetooth kettles, each with its own protocol. All three are supported; v9–v12 tested, the other two as beta since 0.9.0. The kettles of one family look the same, so check the **model ID**:
 
 | Protocol | Model IDs | Product | Works |
 |---|---|---|---|
-| **Bluetooth, Standard Auth + `AA0x` service** | `yunmi.kettle.v12` | Mi Smart Kettle Pro, global (MJHWSH02YM) | **Yes**, tested |
-| | `yunmi.kettle.v9` | Mi Smart Kettle Pro, China | **Yes**: same firmware family and identical Mi Home plugin |
-| | `yunmi.kettle.v10` | Mi Smart Kettle Pro, Hong Kong | **Yes**: same firmware (4.1.0_0003) and identical Mi Home plugin |
-| | `yunmi.kettle.v11` | Mi Smart Kettle Pro, Korea | **Yes**: same firmware (4.1.0_0003) and identical Mi Home plugin |
-| **Bluetooth, Standard Auth + MIoT spec** | `yunmi.kettle.v13`, `v14`, `v15`, `v16` | Mi Smart Kettle Pro, 2022 and later (Telink 8251 chip) | **Beta** (0.9.0), not tested on a real kettle yet |
-| **Bluetooth, legacy Mi login** | `yunmi.kettle.v1`, `v2`, `v3`, `v5`, `v7` | Mi Smart Kettle (not Pro, YM-K1501), Viomi Smart Kettle | **Beta** (0.9.0), not tested on a real kettle yet |
-| | `yunmi.kettle.v4`, `v6` | Mi Smart Kettle, Viomi Smart Kettle | **Not yet**: product ID unknown, please open an issue if you have one |
-| **Wi-Fi (miIO / MIoT spec)** | `yunmi.kettle.v19`, `xiaomi.kettle.v20`, `v21` | Mi / Xiaomi Smart Kettle 2 Pro | **No** |
-| | `xiaomi.kettle.ym3pro` | Mijia kettle 3 Pro | **No** |
+| **Bluetooth, Standard Auth + `AA0x` service** | [`yunmi.kettle.v12`](https://home.miot-spec.com/s/yunmi.kettle.v12) | Mi Smart Kettle Pro, global (MJHWSH02YM) | **Yes**, tested |
+| | [`yunmi.kettle.v9`](https://home.miot-spec.com/s/yunmi.kettle.v9) | Mi Smart Kettle Pro, China | **Yes**: same firmware family and identical Mi Home plugin |
+| | [`yunmi.kettle.v10`](https://home.miot-spec.com/s/yunmi.kettle.v10) | Mi Smart Kettle Pro, Hong Kong | **Yes**: same firmware (4.1.0_0003) and identical Mi Home plugin |
+| | [`yunmi.kettle.v11`](https://home.miot-spec.com/s/yunmi.kettle.v11) | Mi Smart Kettle Pro, Korea | **Yes**: same firmware (4.1.0_0003) and identical Mi Home plugin |
+| **Bluetooth, Standard Auth + MIoT spec** | [`yunmi.kettle.v13`](https://home.miot-spec.com/s/yunmi.kettle.v13), [`v14`](https://home.miot-spec.com/s/yunmi.kettle.v14), [`v15`](https://home.miot-spec.com/s/yunmi.kettle.v15), [`v16`](https://home.miot-spec.com/s/yunmi.kettle.v16) | Mi Smart Kettle Pro, 2022 and later (Telink 8251 chip) | **Beta** (0.9.0), not tested on a real kettle yet |
+| **Bluetooth, legacy Mi login** | [`yunmi.kettle.v1`](https://home.miot-spec.com/s/yunmi.kettle.v1), [`v2`](https://home.miot-spec.com/s/yunmi.kettle.v2), [`v3`](https://home.miot-spec.com/s/yunmi.kettle.v3), [`v5`](https://home.miot-spec.com/s/yunmi.kettle.v5), [`v6`](https://home.miot-spec.com/s/yunmi.kettle.v6), [`v7`](https://home.miot-spec.com/s/yunmi.kettle.v7) | Mi Smart Kettle (not Pro, YM-K1501), Viomi Smart Kettle | **Beta** (0.9.0; v6 since 0.9.1), not tested on a real kettle yet |
+| | [`yunmi.kettle.v4`](https://home.miot-spec.com/s/yunmi.kettle.v4) | Mi Smart Kettle | **Not yet**: product ID unknown, please open an issue if you have one |
+| **Wi-Fi (miIO / MIoT spec)** | [`yunmi.kettle.v19`](https://home.miot-spec.com/s/yunmi.kettle.v19), [`xiaomi.kettle.v20`](https://home.miot-spec.com/s/xiaomi.kettle.v20), [`v21`](https://home.miot-spec.com/s/xiaomi.kettle.v21) | Mi / Xiaomi Smart Kettle 2 Pro | **No** |
+| | [`xiaomi.kettle.ym3pro`](https://home.miot-spec.com/s/xiaomi.kettle.ym3pro) | Mijia kettle 3 Pro | **No** |
 | | `xiaomi.kettle.mek*`, `yunmi.kettle.r*`, other brands | hot water dispensers, tea bars | **No** |
 
 To find your model ID: **Sign in with Xiaomi account** in setup shows it for every kettle, and from 0.9.0 Bluetooth discovery recognises the model from the product ID in the kettle's advertisement. Over Bluetooth, v9–v12 advertise as `MiKetv9` to `MiKetv12`; the 2022 kettles (v13–v16) all as `MiKetv13`. The firmware version in Xiaomi Home is `4.1.0_…` on v9–v12 and `2.1.0_…` on v13–v16.
