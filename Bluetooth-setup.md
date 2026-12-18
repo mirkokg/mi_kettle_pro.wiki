@@ -46,10 +46,10 @@ bluetooth_proxy:
 - Other integrations or scripts that connect to the kettle also block it.
 
 ## Discovery
-> **New in 0.8.0 (in testing, [PR #6](https://github.com/mirkokg/mi_kettle_pro/pull/6)):** Home Assistant discovers the kettle when it hears its advert (name `MiKetv12`, or another `MiKet…` model) and shows it under **Settings > Devices & services > Discovered**. This needs an adapter or proxy within range, and the kettle on its base. See [Setup options](Setup#the-kettle-is-discovered).
+Home Assistant discovers the kettle when it hears its advert (name `MiKetv12`, or another `MiKet…` model) and shows it under **Settings > Devices & services > Discovered**. This needs an adapter or proxy within range, and the kettle on its base. See [Setup options](Setup#the-kettle-is-discovered).
 
 ## Binding without Xiaomi account
-> **New in 0.8.0 (in testing, [PR #6](https://github.com/mirkokg/mi_kettle_pro/pull/6)):** Home Assistant can bind the kettle over Bluetooth and create its own token, so no Xiaomi account is needed. **The Xiaomi Home app then can't control the kettle** until it's added there again. See [Setup options](Setup#set-up-without-xiaomi-account).
+Home Assistant can bind the kettle over Bluetooth and create its own token, so no Xiaomi account is needed. **The Xiaomi Home app then can't control the kettle** until it's added there again. See [Setup options](Setup#set-up-without-xiaomi-account).
 
 ## Power and connection
 The kettle's electronics get power **from the base**:

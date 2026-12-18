@@ -30,25 +30,26 @@ The path must be the folder that contains `configuration.yaml`. The script repla
 3. Restart Home Assistant.
 
 ## Add the kettle
-> **New in 0.8.0 (in testing, [PR #6](https://github.com/mirkokg/mi_kettle_pro/pull/6)):** setup can get the token from your Xiaomi account, create one over Bluetooth, and discovers the kettle by itself. See [Setup options](Setup). The steps below are for 0.7.0.
+1. Put the kettle on its base. If Home Assistant has Bluetooth in range, the kettle appears under **Settings > Devices & services > Discovered**: click **Add**.
 
-1. Go to **Settings > Devices & services > Add integration** and search for **Mi Smart Kettle Pro**.
+   ![Discovered kettle](images/setup-discovered.png)
+
+   Otherwise go to **Settings > Devices & services > Add integration** and search for **Mi Smart Kettle Pro**.
 
    ![Search for the integration](images/setup-1-add-integration.png)
 
-2. The setup form opens. See [Configuration](Configuration) for each field.
+2. Choose how setup gets the kettle's token:
 
-   ![Empty setup form](images/setup-2-form-empty.png)
+   ![Setup menu](images/setup-discovered-menu.png)
 
-3. Enter the MAC address (uppercase, with colons) and the token, keep or change the device name, and click **Next**.
+   - **Sign in with Xiaomi account**: the easiest if the kettle is in the Xiaomi Home app. Supports captcha and two-step verification codes.
+   - **Sign in with a QR code**: scan with the Xiaomi Home app instead of typing the password.
+   - **Set up without Xiaomi account (Bluetooth)**: no account needed, but the Xiaomi Home app loses the kettle.
+   - **Enter token and MAC manually**: for a token you already have.
 
-   ![Filled-in setup form](images/setup-4-form-filled.png)
+   Each option is explained step by step, with screenshots, on [Setup options](Setup).
 
-   If a value is wrong, the form shows an error. **The form is then cleared**, so enter the MAC and token again.
-
-   ![Token format error](images/setup-3-token-error.png)
-
-4. Choose an area for the kettle, if you like, and click **Finish**.
+3. Choose an area for the kettle, if you like, and click **Finish**.
 
    ![Device created](images/setup-5-created.png)
 

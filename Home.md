@@ -19,7 +19,7 @@ A Home Assistant integration that connects directly to the **Xiaomi Mi Smart Ket
 | Page | Contents |
 |---|---|
 | [Installation](Installation) | HACS, manual install, updating, removing |
-| [Setup options](Setup) | **0.8.0:** sign in with Xiaomi account, QR code, setup without Xiaomi account, discovery |
+| [Setup options](Setup) | Sign in with Xiaomi account, QR code, setup without Xiaomi account, discovery |
 | [Getting the token and MAC](Getting-the-token-and-MAC) | The two values the manual setup needs |
 | [Configuration](Configuration) | Every field in the setup and options forms |
 | [Bluetooth setup](Bluetooth-setup) | Adapters, ESPHome proxies, range, the single connection |
@@ -35,7 +35,7 @@ A Home Assistant integration that connects directly to the **Xiaomi Mi Smart Ket
 ## Requirements
 - Home Assistant 2025.5.3 or newer. The integration icon needs 2026.3 or newer.
 - A Bluetooth adapter or an ESPHome Bluetooth proxy within range of the kettle.
-- The kettle's **token** and **MAC address**. From 0.8.0 setup gets them for you; see [Setup options](Setup).
+- The kettle's **token** and **MAC address**. Setup gets them for you; see [Setup options](Setup).
 
 ## Supported models
 Developed and tested on `yunmi.kettle.v12` (label MJHWSH02YM). `yunmi.kettle.v9` was the original upstream test device. Other models from `yunmi.kettle.v10` to `yunmi.kettle.v16` share the Mi Smart Kettle Pro name and are likely to work, but are untested.

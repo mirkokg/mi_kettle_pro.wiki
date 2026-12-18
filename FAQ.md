@@ -4,13 +4,13 @@
 No. The stock kettle firmware has no Bluetooth command to start or stop heating. Use the button on the kettle; Home Assistant shows what happens and fires [events](Events-and-automations).
 
 **Does it need the Xiaomi cloud or internet?**
-Only once, to get the token. After that everything is local over Bluetooth. From 0.8.0 setup can bind the kettle over Bluetooth instead, with no Xiaomi account or internet at all; see [Setup options](Setup#set-up-without-xiaomi-account).
+Only once, to get the token. After that everything is local over Bluetooth. Setup can also bind the kettle over Bluetooth instead, with no Xiaomi account or internet at all; see [Setup options](Setup#set-up-without-xiaomi-account).
 
 **Do I need a Xiaomi account?**
-Up to 0.7.0, yes, to get the token. From 0.8.0, no: use **Set up without Xiaomi account**. Signing in with the account is still the easiest way if you want to keep using the Xiaomi Home app as well.
+No. Use **Set up without Xiaomi account**. Signing in with the account is still the easiest way if you want to keep using the Xiaomi Home app as well.
 
 **Does sign-in support two-step verification?**
-Yes (0.8.0): codes by email or SMS, and captchas. Other verification methods aren't supported; use the QR code. See [Supported login methods](Setup#supported-login-methods).
+Yes: codes by email or SMS, and captchas. Other verification methods aren't supported; use the QR code. See [Supported login methods](Setup#supported-login-methods).
 
 **Can I still use the Xiaomi Home app?**
 Yes, but not at the same time: the kettle accepts one connection. Disable the device in Home Assistant while you use the app.
@@ -40,7 +40,7 @@ Nothing. They're left over from an older version and are removed in 0.8.0. See [
 No. It's stored in Home Assistant and only used to compute the Bluetooth login. It's never written to the log.
 
 **Is my Xiaomi password stored?**
-No (0.8.0). It's only used to sign in during setup. Only MAC, token and device name are saved.
+No. It's only used to sign in during setup. Only MAC, token and device name are saved.
 
 **Where is the changelog?**
 [CHANGELOG.md](https://github.com/mirkokg/mi_kettle_pro/blob/main/CHANGELOG.md) and the [releases page](https://github.com/mirkokg/mi_kettle_pro/releases).

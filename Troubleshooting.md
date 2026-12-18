@@ -73,7 +73,7 @@ The card couldn't be registered automatically. Add it as a dashboard resource yo
 ### The card shows Not connected
 Either the kettle really isn't connected (check **Connected**), or the card's `prefix` is wrong. See [Dashboard card](Dashboard-card#finding-your-prefix).
 
-## Setup problems (0.8.0)
+## Setup problems
 | Problem | What to do |
 |---|---|
 | *Wrong account or password* | Use the account the kettle is paired with in Xiaomi Home. Accounts created with Google, Apple or Facebook have no password: use the QR code. |

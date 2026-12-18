@@ -2,32 +2,28 @@
 
 Everything is set up in the Home Assistant UI. There is no YAML configuration.
 
-## Setup form
-> **New in 0.8.0 (in testing, [PR #6](https://github.com/mirkokg/mi_kettle_pro/pull/6)):** setup starts with a menu (Xiaomi account, QR code, without Xiaomi account, manual), see [Setup options](Setup). The manual form then has only MAC, token and device name, accepts the MAC in any format and keeps your input after an error. The table below is for 0.7.0.
+## Setup
+Setup starts with a menu to choose how to get the token: Xiaomi account, QR code, Bluetooth binding without an account, or manual entry. See [Setup options](Setup) for each.
 
-Shown when you add the integration.
+All options end with these fields:
 
-![Setup form](images/setup-2-form-empty.png)
+| Field | Required | Default | Description |
+|---|---|---|---|
+| MAC address | yes | from the account, the discovered kettle or typed | The kettle's Bluetooth address. Any format is accepted (`a4c138123456`, `a4-c1-…`); it's saved as `A4:C1:38:12:34:56`. Only asked in manual entry. |
+| Device token | yes | from the account, from binding, or typed | 24 hexadecimal characters. Only asked in manual entry. |
+| Device name | yes | `Mi Kettle Pro` | Name of the device in Home Assistant. **All entity IDs are built from it**; see [Entity IDs](#entity-ids). |
 
-| Field | Required | Default | Used | Description |
-|---|---|---|---|---|
-| MAC Address | yes | | yes | The kettle's Bluetooth address, **uppercase with colons**: `A4:C1:38:12:34:56`. See [Getting the token and MAC](Getting-the-token-and-MAC). |
-| Device Token | yes | | yes | 24 hexadecimal characters. |
-| Device Name | yes | `Mi Kettle Pro` | yes | Name of the device in Home Assistant. **All entity IDs are built from it**; see [Entity IDs](#entity-ids). |
-| Heating Temperature | yes | 90 | **no** | Left over from removed Heat/Warm buttons. Ignored. |
-| Keep Warm Temperature | yes | 20 | **no** | Left over from removed Heat/Warm buttons. Ignored. Use the [preset entities](Entities#presets) instead. |
-| Poll Interval (seconds) | no | 30 | **no** | Ignored. Status arrives as live notifications from the kettle, so there is nothing to poll. |
+Errors in manual entry are shown under the field, and what you typed is kept:
 
-Errors the form can show:
 | Message | Cause |
 |---|---|
-| Invalid MAC address format | The MAC doesn't have 12 hexadecimal characters. |
-| Invalid device token format | The token isn't exactly 24 hexadecimal characters. |
-| Device is already configured | An entry for this MAC already exists. |
+| Not a MAC address | The MAC doesn't have 12 hexadecimal characters. |
+| The token must be exactly 24 hexadecimal characters | The token is too short, too long or has other characters. |
+| This kettle is already added | An entry for this MAC already exists. |
 
-![Token format error](images/setup-3-token-error.png)
+![Manual entry with an error](images/setup-manual-error.png)
 
-After an error the form is shown again **empty**: enter the MAC and token again, not only the field that was wrong.
+Up to 0.7.0, setup was a single form that also asked for heating temperature, keep-warm temperature and poll interval. Those fields were never used and are gone in 0.8.0.
 
 The entry is listed as **Kettle #1**, **Kettle #2** and so on. You can rename it in the entry's menu; this doesn't change entity IDs.
 

@@ -1,10 +1,8 @@
-# Setup options (0.8.0)
+# Setup options
 
-> **Coming in 0.8.0, in testing.** This page describes the new setup in [pull request #6](https://github.com/mirkokg/mi_kettle_pro/pull/6). It isn't in a release yet. Version 0.7.0 and older only have the manual form described in [Installation](Installation#add-the-kettle) and [Configuration](Configuration#setup-form).
->
-> The Xiaomi account and Bluetooth binding options haven't been tested with a real account and kettle yet. Please report how they work for you in the pull request.
+> **New in 0.8.0.** Signing in with a Xiaomi account and binding over Bluetooth were tested with a test account and a simulated kettle, not yet with every real account and kettle. If something doesn't work, please [open an issue](https://github.com/mirkokg/mi_kettle_pro/issues) with the [debug log](Troubleshooting#debug-logging).
 
-The integration logs in to the kettle with a **token**, 24 hexadecimal characters that the kettle and the Xiaomi Home app share. Version 0.8.0 can get that token for you in three ways, or you type it in yourself.
+The integration logs in to the kettle with a **token**, 24 hexadecimal characters that the kettle and the Xiaomi Home app share. Setup can get that token for you in three ways, or you type it in yourself.
 
 ```mermaid
 flowchart TD

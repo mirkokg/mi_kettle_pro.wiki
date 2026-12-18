@@ -93,7 +93,7 @@ Key derivation:
 The settings and status characteristics are not encrypted; the login only unlocks them.
 
 ## Binding without the Xiaomi cloud
-Version 0.8.0 ([PR #6](https://github.com/mirkokg/mi_kettle_pro/pull/6), in testing) can bind ("register") the kettle like the Xiaomi Home app does, without the cloud. It's Xiaomi's *Standard Auth* registration in its older form: the v12 firmware contains the P-256 curve, the HKDF label `mible-setup-info`, and stores a 20-byte device ID in a 24-byte encrypted block. The sequence was cross-checked with Tasmota's MI32 bind key tool.
+Since version 0.8.0 the integration can bind ("register") the kettle like the Xiaomi Home app does, without the cloud. It's Xiaomi's *Standard Auth* registration in its older form: the v12 firmware contains the P-256 curve, the HKDF label `mible-setup-info`, and stores a 20-byte device ID in a 24-byte encrypted block. The sequence was cross-checked with Tasmota's MI32 bind key tool.
 
 Messages use the same two characteristics as the login: commands on `0010`, data on `0019` in parcels (announce, `RDY 00000101`, frames with a 2-byte index and 18 bytes of data, `OK 00000100`).
 
