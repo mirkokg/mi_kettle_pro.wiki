@@ -44,9 +44,9 @@ Not yet tested on a real kettle by this project; the login was tested on a real 
 | [`yunmi.kettle.v1`](https://home.miot-spec.com/p/yunmi.kettle.v1) | 米家恒温电水壶 (Mi Smart Kettle), China, 2017 — QN9022 (NXP) |
 | [`yunmi.kettle.v2`](https://home.miot-spec.com/p/yunmi.kettle.v2) | Mi Smart Kettle, global (YM-K1501) — QN9022 (NXP) |
 | [`yunmi.kettle.v3`](https://home.miot-spec.com/p/yunmi.kettle.v3) | Mi Smart Kettle, Taiwan — QN9022 (NXP) |
-| [`yunmi.kettle.v4`](https://home.miot-spec.com/s/yunmi.kettle.v4) | Mi Smart Kettle (no product page) — QN9022 (NXP) |
+| `yunmi.kettle.v4` | Mi Smart Kettle (no product page) — QN9022 (NXP) |
 | [`yunmi.kettle.v5`](https://home.miot-spec.com/p/yunmi.kettle.v5) | Mi Smart Kettle, Korea — QN9022 (NXP) |
-| [`yunmi.kettle.v6`](https://home.miot-spec.com/s/yunmi.kettle.v6) | Viomi Smart Kettle (no product page) — QN9022 (NXP) |
+| `yunmi.kettle.v6` | Viomi Smart Kettle (no product page) — QN9022 (NXP) |
 | [`yunmi.kettle.v7`](https://home.miot-spec.com/p/yunmi.kettle.v7) | Viomi Smart Kettle, global — QN9022 (NXP) |
 
 ### 4. Wi-Fi, miIO / MIoT spec: [Wi-Fi kettles](#wi-fi-kettles-kettle-2-pro-and-3-pro) and [other devices](#other-kettle-type-devices): out of scope for a Bluetooth integration
