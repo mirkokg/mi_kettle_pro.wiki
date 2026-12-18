@@ -46,8 +46,8 @@ Developed and tested on `yunmi.kettle.v12` (label MJHWSH02YM).
 |---|---|---|---|
 | **Bluetooth, Standard Auth + `AA0x` service** | `yunmi.kettle.v12` | Mi Smart Kettle Pro, global (MJHWSH02YM) | **Yes**, tested |
 | | `yunmi.kettle.v9` | Mi Smart Kettle Pro, China | **Yes**: same firmware family and identical Mi Home plugin |
-| | `yunmi.kettle.v10` | Mi Smart Kettle Pro, Hong Kong | **Yes**: the v12 firmware is built for v10 too |
-| | `yunmi.kettle.v11` | Mi Smart Kettle Pro, Korea | **Expected**: identical Mi Home plugin; no firmware published to check |
+| | `yunmi.kettle.v10` | Mi Smart Kettle Pro, Hong Kong | **Yes**: same firmware (4.1.0_0003) and identical Mi Home plugin |
+| | `yunmi.kettle.v11` | Mi Smart Kettle Pro, Korea | **Yes**: same firmware (4.1.0_0003) and identical Mi Home plugin |
 | **Bluetooth, Standard Auth + MIoT spec** | `yunmi.kettle.v13`, `v14`, `v15`, `v16` | Mi Smart Kettle Pro, 2022 and later (Telink 8251 chip) | **No**, but closest to support: same login, different data channel |
 | **Bluetooth, legacy Mi login** | `yunmi.kettle.v1` to `v7` | Mi Smart Kettle (not Pro), Viomi Smart Kettle | **No** (see [drndos/mikettle](https://github.com/drndos/mikettle)) |
 | **Wi-Fi (miIO / MIoT spec)** | `yunmi.kettle.v19`, `xiaomi.kettle.v20`, `v21` | Mi / Xiaomi Smart Kettle 2 Pro | **No** |
