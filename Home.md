@@ -38,7 +38,27 @@ A Home Assistant integration that connects directly to the **Xiaomi Mi Smart Ket
 - The kettle's **token** and **MAC address**. Setup gets them for you; see [Setup options](Setup).
 
 ## Supported models
-Developed and tested on `yunmi.kettle.v12` (label MJHWSH02YM). `yunmi.kettle.v9` was the original upstream test device. Other models from `yunmi.kettle.v10` to `yunmi.kettle.v16` share the Mi Smart Kettle Pro name and are likely to work, but are untested.
+Developed and tested on `yunmi.kettle.v12` (label MJHWSH02YM).
+
+"Mi Smart Kettle Pro" was sold with two different electronics that look the same. Only the first generation works:
+
+| Protocol | Model IDs | Product | Works |
+|---|---|---|---|
+| **Bluetooth, Standard Auth + `AA0x` service** | `yunmi.kettle.v12` | Mi Smart Kettle Pro, global (MJHWSH02YM) | **Yes**, tested |
+| | `yunmi.kettle.v9` | Mi Smart Kettle Pro, China | **Yes**: same firmware family and identical Mi Home plugin |
+| | `yunmi.kettle.v10` | Mi Smart Kettle Pro, Hong Kong | **Yes**: the v12 firmware is built for v10 too |
+| | `yunmi.kettle.v11` | Mi Smart Kettle Pro, Korea | **Expected**: identical Mi Home plugin; no firmware published to check |
+| **Bluetooth, Standard Auth + MIoT spec** | `yunmi.kettle.v13`, `v14`, `v15`, `v16` | Mi Smart Kettle Pro, 2022 and later (Telink 8251 chip) | **No**, but closest to support: same login, different data channel |
+| **Bluetooth, legacy Mi login** | `yunmi.kettle.v1` to `v7` | Mi Smart Kettle (not Pro), Viomi Smart Kettle | **No** (see [drndos/mikettle](https://github.com/drndos/mikettle)) |
+| **Wi-Fi (miIO / MIoT spec)** | `yunmi.kettle.v19`, `xiaomi.kettle.v20`, `v21` | Mi / Xiaomi Smart Kettle 2 Pro | **No** |
+| | `xiaomi.kettle.ym3pro` | Mijia kettle 3 Pro | **No** |
+| | `xiaomi.kettle.mek*`, `yunmi.kettle.r*`, other brands | hot water dispensers, tea bars | **No** |
+
+To find your model ID: **Sign in with Xiaomi account** in setup shows it for every kettle. Over Bluetooth, supported kettles advertise as `MiKetv9` to `MiKetv12`; the 2022 kettles as `MiKetv13`. The firmware version in Xiaomi Home is `4.1.0_…` on supported kettles and `2.1.0_…` on the 2022 ones.
+
+Every kettle in the Xiaomi Home app, how to tell them apart and the protocol of each family: [Kettle models](Kettle-models).
+
+This was checked by downloading the Mi Home plugin and the latest firmware of every `yunmi.kettle` model from Xiaomi's servers: v9 to v12 share byte-identical plugin code, and their firmware has the `AA01`–`AA05` service the integration uses. The v13 and v14 firmware doesn't.
 
 ## About the screenshots
 Screenshots in this wiki come from a test Home Assistant (2026.12) with example values, such as the MAC `A4:C1:38:12:34:56`. Your values and some labels may differ.

@@ -78,6 +78,7 @@ Either the kettle really isn't connected (check **Connected**), or the card's `p
 |---|---|
 | *Wrong account or password* | Use the account the kettle is paired with in Xiaomi Home. Accounts created with Google, Apple or Facebook have no password: use the QR code. |
 | *Unsupported verification method* | Xiaomi asked for a check other than an email or SMS code. Use **Sign in with a QR code**. |
+| *The account only has kettles this integration can't control* | The kettles on the account are other models, for example the 2022 Mi Smart Kettle Pro (`yunmi.kettle.v13` to `v16`). See [Supported models](Home#supported-models). |
 | *No Mi Smart Kettle on this account* | The kettle is paired with another account, or not at all. Use **Set up without Xiaomi account**. |
 | *Home Assistant doesn't hear any Mi Smart Kettle* | Put the kettle on its base, close to the adapter or proxy. Check it appears under **Settings > Devices & services > Bluetooth > Advertisement monitor**. |
 | Binding fails | The message names the step. Close the Xiaomi Home app (it holds the connection), move the kettle closer, click **Submit** to retry. Post the debug log (lines with `register TX` / `register RX`) in an issue. |

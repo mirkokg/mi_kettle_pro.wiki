@@ -31,7 +31,7 @@ Whichever you choose: the kettle accepts only one Bluetooth connection, so the X
 ## Starting the setup
 
 ### The kettle is discovered
-Put the kettle on its base. Home Assistant hears its Bluetooth advert (the kettle calls itself `MiKetv12`) and shows it under **Settings > Devices & services**, section **Discovered**. Click **Add**.
+Put the kettle on its base. Home Assistant hears its Bluetooth advert (the kettle calls itself `MiKetv9` to `MiKetv12`, depending on the model) and shows it under **Settings > Devices & services**, section **Discovered**. Click **Add**.
 
 ![Discovered kettle](images/setup-discovered.png)
 
@@ -65,7 +65,7 @@ Home Assistant signs in to the Xiaomi account, reads the list of your devices, a
 
    Xiaomi decides when to ask, usually the first time it sees a new device or location. Sometimes it asks for a captcha and then a code.
 
-3. Choose the kettle. All server regions are searched, so you don't need to know your region. Each kettle shows its model and MAC address, and:
+3. Choose the kettle. Only supported models are listed (`yunmi.kettle.v9` to `v12`, see [Supported models](Home#supported-models)). All server regions are searched, so you don't need to know your region. Each kettle shows its model and MAC address, and:
    - **in range**: Home Assistant hears it right now;
    - **already added**: it's set up in Home Assistant already.
 
@@ -101,6 +101,7 @@ If sign-in fails, the dialog shows **Sign-in failed** and the reason above it:
 | wrong code | The code was mistyped or has expired. Type it again; if it expired, close the dialog and start again to get a new code. |
 | unsupported verification method | Xiaomi asked for a check other than an email or SMS code. Use the QR code. |
 | Can't reach the Xiaomi servers | Check Home Assistant's internet connection, or use another option. |
+| The account only has kettles this integration can't control: … | The kettles on the account are other models, for example the 2022 Mi Smart Kettle Pro (`yunmi.kettle.v13` to `v16`). See [Supported models](Home#supported-models). |
 | No Mi Smart Kettle on this account | The kettle is paired with a different account, or not paired at all. Use [Set up without Xiaomi account](#set-up-without-xiaomi-account). |
 | The account has no token or MAC address for this kettle | Enter them manually. |
 

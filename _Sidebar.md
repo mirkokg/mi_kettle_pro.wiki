@@ -18,5 +18,6 @@
 - [FAQ](FAQ)
 
 **Developers**
+- [Kettle models](Kettle-models)
 - [BLE protocol](BLE-protocol)
 - [Development](Development)
