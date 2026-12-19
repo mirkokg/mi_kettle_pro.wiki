@@ -8,7 +8,7 @@ A Home Assistant integration that connects directly to the **Xiaomi Mi Smart Ket
 
 ## What it can do
 - Show the water temperature, the kettle status (idle, heating, boiling, keeping warm, cooling down) and faults, live.
-- Edit the five keep-warm presets (temperature and duration) and choose the active one.
+- Edit the five keep-warm presets (temperature in 1 °C steps, where the Xiaomi Home app only offers 5 °C steps, and duration) and choose the active one.
 - Switch the Xiaomi Home keep-warm options.
 - Fire events for automations: heating started or finished, connection changes and faults.
 - Show everything on a dashboard card styled after the Xiaomi Home app.
@@ -64,6 +64,8 @@ Support for these kettles builds on projects that tested them on real hardware: 
 Every kettle in the Xiaomi Home app, how to tell them apart and the protocol of each family: [Kettle models](Kettle-models).
 
 This was checked by downloading the Mi Home plugin and the latest firmware of every `yunmi.kettle` model from Xiaomi's servers: v9 to v12 share byte-identical plugin code, and their firmware has the `AA01`–`AA05` service. The v13 and v14 firmware doesn't; they use MIoT spec properties instead.
+
+The drivers of the beta models were then compared with their plugins field by field. For v1–v7 and v13–v16 the status fields, units, value types and settings writes match. The login can't be checked this way, because the Xiaomi Home app does it, not the plugin. Details per family: [Kettle models](Kettle-models).
 
 ## About the screenshots
 Screenshots in this wiki come from a test Home Assistant (2026.12) with example values, such as the MAC `A4:C1:38:12:34:56`. Your values and some labels may differ.
