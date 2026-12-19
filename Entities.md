@@ -59,6 +59,20 @@ Changing a preset rewrites only that preset; the other four are kept. See [Kettl
 | `switch.mi_kettle_pro_remember_keep_warm_temperature_after_lifting_kettle` | Remember keep warm temperature after lifting kettle | Resume keeping warm after the kettle is lifted and put back. |
 | `switch.mi_kettle_pro_re_boil_before_keep_warm` | | No confirmed effect on the kettle. Its state may not follow changes. |
 
+## Boil and Keep warm buttons (patched firmware, 0.10.0)
+The stock firmware has no Bluetooth command that starts heating. A Mi Smart Kettle Pro (v12) running the patched firmware (`4.1.0_P004`) gets two buttons. They are created only once the kettle reports that firmware; kettles on stock firmware never get them.
+
+| Entity | Status when pressed | Result |
+|---|---|---|
+| `button.mi_kettle_pro_boil` | idle | boils |
+| | boiling | stops |
+| | in keep warm | switches to boiling |
+| `button.mi_kettle_pro_keep_warm` | idle | keeps warm at the active preset |
+| | in keep warm | keep warm off |
+| | boiling | switches to keep warm |
+
+A switch stops the kettle first, then starts the other mode (about 1–2 s, two beeps). On `4.1.0_P003` only Boil works, and only to start. Details: [doc/patched-firmware-buttons.md](https://github.com/mirkokg/mi_kettle_pro/blob/main/doc/patched-firmware-buttons.md).
+
 ## Mi Smart Kettle and Viomi kettles (v1–v7, 0.9.0)
 These kettles have one keep-warm setting instead of five presets, so they get other controls. They have no presets, active preset or reboil switch.
 
