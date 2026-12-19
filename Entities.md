@@ -47,7 +47,7 @@ The kettle stores five keep-warm presets. Each has a temperature and a duration.
 | Entity | Range | Step |
 |---|---|---|
 | `number.mi_kettle_pro_preset_1_temperature` … `preset_5_temperature` | 40–90 °C | 1 °C |
-| `number.mi_kettle_pro_preset_1_keep_warm_time` … `preset_5_keep_warm_time` | 1–12 h | 0.5 h |
+| `number.mi_kettle_pro_preset_1_keep_warm_time` … `preset_5_keep_warm_time` | 1–24 h (v13–v16: 1–12 h) | 0.5 h |
 | `select.mi_kettle_pro_active_preset` | `1`–`5` | |
 
 Changing a preset rewrites only that preset; the other four are kept. See [Kettle settings](Kettle-settings) for how the kettle uses them.

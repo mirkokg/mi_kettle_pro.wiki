@@ -83,7 +83,7 @@ From 0.9.0 the card shows the screen the Xiaomi Home app uses for the kettle mod
 ## Using the card
 - **Tap a circle** to make that preset active. The circles show each preset's temperature.
 - **Drag the Temperature slider** to change the active preset's temperature (40–90 °C).
-- **Drag the Duration slider** to change how long it keeps warm (1–12 h).
+- **Drag the Duration slider** to change how long it keeps warm (1–24 h; 1–12 h on v13–v16).
 - **Boil** and **Keep warm** (Mi Smart Kettle Pro with the patched firmware only): shown above the keep-warm settings when the [buttons](Entities#boil-and-keep-warm-buttons-patched-firmware-0100) exist. A button lights up while boiling or keeping warm, and pulses after a press until the press has finished.
 
 Changes are sent to the kettle when you release the slider.

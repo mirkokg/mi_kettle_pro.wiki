@@ -3,7 +3,7 @@
 What each setting does on the kettle itself. The integration changes the same settings as the Xiaomi Home app; the kettle stores them and keeps them without Home Assistant.
 
 ## Presets
-The kettle has **five keep-warm presets**. Each is a temperature (40–90 °C) and a duration (1–12 hours). The **active preset** is the one the kettle uses.
+The kettle has **five keep-warm presets**. Each is a temperature (40–90 °C) and a duration (1–24 hours on v9–v12, where the Xiaomi Home app stops at 12; 1–12 hours on v13–v16). The **active preset** is the one the kettle uses.
 
 ```mermaid
 flowchart TB

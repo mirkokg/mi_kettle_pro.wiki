@@ -50,7 +50,7 @@ Five pairs of `[temperature °C, duration in half hours]`:
 | 6–7 | 4 |
 | 8–9 | 5 |
 
-Duration `24` = 12 h, `17` = 8.5 h. The integration reads the whole table, changes one pair and writes it all back, so the other presets are kept. The firmware doesn't validate values; the integration limits them to 40–90 °C and 1–12 h.
+Duration `24` = 12 h, `17` = 8.5 h, `48` = 24 h. The integration reads the whole table, changes one pair and writes it all back, so the other presets are kept. The firmware doesn't validate values: it stores the table as it is and keeps warm for duration × 30 minutes, with no 12 h limit (checked in the v9–v12 firmware). The integration limits them to 40–90 °C and 1–24 h (1–12 h before 0.10.1; the Xiaomi Home app stops at 12 h).
 
 ## Login
 The kettle uses Xiaomi's standard **mible** login. Both sides prove they know the 12-byte token without sending it.
